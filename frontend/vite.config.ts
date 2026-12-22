@@ -10,6 +10,10 @@ export default defineConfig({
             },
         },
     },
+    build: {
+        outDir: "../src/WebGameTask.Api/wwwroot",
+        emptyOutDir: true,
+    },
     devtools: {
         apply: 'serve',
     },

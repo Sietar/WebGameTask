@@ -11,6 +11,7 @@ builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(opt => opt.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 var app = builder.Build();
 app.UseExceptionHandler();
+app.UseStaticFiles();
 
 app.MapPost("/api/rounds", (StartRoundRequest request, IMemoryCache cache) =>
 {
@@ -34,5 +35,5 @@ app.MapPost("/api/rounds/{roundId:guid}/play", (Guid roundId, PlayRoundRequest r
     cache.Remove(roundId);
     return Results.Ok(new PlayRoundResponse(computerChosenVar, round.Key, roundResultStatus));
 });
-
+app.MapFallbackToFile("index.html");
 app.Run();
