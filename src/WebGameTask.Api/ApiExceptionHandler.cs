@@ -8,10 +8,7 @@ public class ApiExceptionHandler : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken token)
     {
-        if (exception is not DomainException)
-        {
-            return false;
-        }
+        if (exception is not DomainException) return false;
 
         context.Response.StatusCode = StatusCodes.Status400BadRequest;
         await context.Response.WriteAsJsonAsync(new ProblemDetails

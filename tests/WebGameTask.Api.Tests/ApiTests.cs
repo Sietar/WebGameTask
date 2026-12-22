@@ -1,6 +1,6 @@
 ﻿using System.Net.Http.Json;
-using WebGameTask.Api.Contracts;
 using Microsoft.AspNetCore.Mvc.Testing;
+using WebGameTask.Api.Contracts;
 using WebGameTask.Core;
 
 namespace WebGameTask.Api.Tests;
@@ -31,7 +31,7 @@ public class RoundsApiTests(WebApplicationFactory<Program> factory)
         startRoundResponse.EnsureSuccessStatusCode();
         var startRoundBody = await startRoundResponse.Content.ReadFromJsonAsync<StartRoundResponse>();
         Assert.NotNull(startRoundBody);
-        
+
         var playRoundResponse = await _http.PostAsJsonAsync($"/api/rounds/{startRoundBody.RoundId}/play",
             new PlayRoundRequest(1));
         playRoundResponse.EnsureSuccessStatusCode();
@@ -40,7 +40,7 @@ public class RoundsApiTests(WebApplicationFactory<Program> factory)
 
         var fair = new FairPlay();
         var verified = fair.Verify(playRoundBody.Key, playRoundBody.ComputerChosenVar, startRoundBody.Hmac);
-        
+
         Assert.True(verified);
     }
 }

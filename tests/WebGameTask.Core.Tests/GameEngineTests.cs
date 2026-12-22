@@ -1,5 +1,4 @@
-﻿
-namespace WebGameTask.Core.Tests;
+﻿namespace WebGameTask.Core.Tests;
 
 public class GameEngineTests
 {
@@ -11,7 +10,7 @@ public class GameEngineTests
         var engine = new GameEngine([.. vars]);
         Assert.Equal(vars.Length, engine.NumberPossibleChoices);
     }
-    
+
     [Fact]
     public void Constructor_WhenLessThenThree_Throws()
     {
@@ -23,7 +22,7 @@ public class GameEngineTests
     {
         Assert.Throws<DomainException>(() => new GameEngine(["Rock", "Paper", "Scissors", "Bottle"]));
     }
-    
+
     [Fact]
     public void ResolveWinner_WhenPlayerBeatsWithThreeElems_PlayerWins()
     {
@@ -39,7 +38,7 @@ public class GameEngineTests
         var result = engine.ResolveWinner(0, 4);
         Assert.Equal(GameResult.Win, result);
     }
-    
+
     [Fact]
     public void ResolveWinner_WhenComputerBeats_PlayerLoses()
     {
@@ -47,7 +46,7 @@ public class GameEngineTests
         var result = engine.ResolveWinner(4, 0);
         Assert.Equal(GameResult.Lose, result);
     }
-    
+
     [Fact]
     public void ResolveWinner_WhenEqual_ResolvesDraw()
     {

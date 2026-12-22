@@ -20,14 +20,14 @@ app.MapPost("/api/rounds", (StartRoundRequest request, IMemoryCache cache) =>
     var computerPos = engine.ChooseComputerMovePos();
     var computerChoice = engine.PossibleVariants[computerPos];
     var commitment = fair.CreateCommitment(computerChoice);
-    var round = new Round(engine.PossibleVariants,  computerPos, commitment.Key);
+    var round = new Round(engine.PossibleVariants, computerPos, commitment.Key);
     cache.Set(roundId, round, TimeSpan.FromMinutes(10));
     return Results.Ok(new StartRoundResponse(roundId, commitment.Tag));
 });
 
 app.MapPost("/api/rounds/{roundId:guid}/play", (Guid roundId, PlayRoundRequest request, IMemoryCache cache) =>
 {
-    if (!cache.TryGetValue(roundId, out Round? round)) { return Results.NotFound(); }
+    if (!cache.TryGetValue(roundId, out Round? round)) return Results.NotFound();
     var computerChosenVar = round.PossibleVariants[round.ComputerPosition];
     var engine = new GameEngine(round.PossibleVariants);
     var roundResultStatus = engine.ResolveWinner(request.PlayerPosition, round.ComputerPosition);

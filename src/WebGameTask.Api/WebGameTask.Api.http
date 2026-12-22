@@ -5,10 +5,16 @@ POST {{host}}/api/rounds
 Content-Type: application/json
 
 {
-  "possibleVariants": ["Rock", "Paper", "Scissors"]
+  "possibleVariants": [
+    "Rock",
+    "Paper",
+    "Scissors"
+  ]
 }
 
-> {% client.global.set("roundId", response.body.roundId); %}
+> {%
+    client.global.set("roundId", response.body.roundId);
+%}
 
 ###
 POST {{host}}/api/rounds/{{roundId}}/play
