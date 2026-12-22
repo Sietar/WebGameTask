@@ -1,5 +1,9 @@
 ﻿export type StartRoundResponse = { roundId: string; hmac: string };
-export type PlayRoundResponse = { computerChosenVar: string, key: string, result: string };
+export type PlayRoundResponse = {
+    computerChosenVar: string;
+    key: string;
+    result: "Win" | "Lose" | "Draw";
+};
 
 export async function startRound(moves: string[]): Promise<StartRoundResponse> {
     const response = await fetch("/api/rounds", {

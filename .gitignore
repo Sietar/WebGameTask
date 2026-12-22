@@ -3,6 +3,9 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+# build root
+src/WebGameTask.Api/wwwroot/
+
 # dotenv files
 .env
 
