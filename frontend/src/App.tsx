@@ -12,9 +12,10 @@ function App() {
     }
     
     return (
-        <>
-            <ul className="nav nav-tabs">
-                <li className="nav-item">
+        <div className="container" style={{ maxWidth: 640 }}>
+            <h1 className = "py-2 text-center">Web Game Task</h1>
+            <ul className="nav nav-tabs mb-4">
+                <li className="nav-item ">
                     <button className={`nav-link ${view === "game" ? "active" : ""}`}
                             onClick={() => setView("game")}>Game</button>
                 </li>
@@ -25,7 +26,7 @@ function App() {
             </ul>
             {view === "game" && <GameView moves={moves} />}
             {view === "settings" && <SettingsView moves={moves} onApply={handleApply} />}
-        </>)
+        </div>)
 }
 
 export default App
