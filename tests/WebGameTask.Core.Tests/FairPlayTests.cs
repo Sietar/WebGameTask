@@ -7,7 +7,7 @@ public class FairPlayTests
     {
         var fair = new FairPlay();
         var result = fair.CreateCommitment("rock");
-        
+
         Assert.True(fair.Verify(result.Key, "rock", result.Tag));
     }
 
@@ -16,7 +16,7 @@ public class FairPlayTests
     {
         var fair = new FairPlay();
         var result = fair.CreateCommitment("rock");
-        
+
         Assert.False(fair.Verify(result.Key, "paper", result.Tag));
     }
 }

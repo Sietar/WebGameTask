@@ -1,10 +1,10 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/WebGameTask.Api/WebGameTask.Api.csproj" />
-    <Project Path="src/WebGameTask.Core/WebGameTask.Core.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/WebGameTask.Api.Tests/WebGameTask.Api.Tests.csproj" />
-    <Project Path="tests/WebGameTask.Core.Tests/WebGameTask.Core.Tests.csproj" />
-  </Folder>
+    <Folder Name="/src/">
+        <Project Path="src/WebGameTask.Api/WebGameTask.Api.csproj"/>
+        <Project Path="src/WebGameTask.Core/WebGameTask.Core.csproj"/>
+    </Folder>
+    <Folder Name="/tests/">
+        <Project Path="tests/WebGameTask.Api.Tests/WebGameTask.Api.Tests.csproj"/>
+        <Project Path="tests/WebGameTask.Core.Tests/WebGameTask.Core.Tests.csproj"/>
+    </Folder>
 </Solution>

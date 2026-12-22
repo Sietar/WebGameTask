@@ -7,7 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\WebGameTask.Core\WebGameTask.Core.csproj" />
+        <ProjectReference Include="..\WebGameTask.Core\WebGameTask.Core.csproj"/>
     </ItemGroup>
 
 </Project>
